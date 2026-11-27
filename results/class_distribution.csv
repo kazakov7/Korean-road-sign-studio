@@ -1,0 +1,8 @@
+﻿yolo_id,class_name,train,val,test
+0,chevron,10,15,6
+1,guide_board,65,12,7
+2,mandatory_sign,8,2,3
+3,other_restriction,9,6,1
+4,speed_limit,50,17,5
+5,warning_triangle,22,3,1
+6,yield,8,1,4

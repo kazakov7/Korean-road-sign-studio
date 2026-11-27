@@ -1,0 +1,24 @@
+{
+  "parts": [
+    "detector-1.bin",
+    "detector-2.bin",
+    "detector-3.bin",
+    "detector-4.bin",
+    "detector-5.bin",
+    "detector-6.bin"
+  ],
+  "size": 44728417,
+  "sha256": "ef45a6398a3132a6bd210a05763d82212a6c580cf682b55434a16682ccd8659d",
+  "labels": [
+    "chevron",
+    "guide_board",
+    "mandatory_sign",
+    "other_restriction",
+    "speed_limit",
+    "warning_triangle",
+    "yield"
+  ],
+  "input": 640,
+  "confidence": 0.25,
+  "iou": 0.7
+}

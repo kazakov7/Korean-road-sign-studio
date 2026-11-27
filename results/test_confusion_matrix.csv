@@ -1,0 +1,9 @@
+﻿predicted / true,chevron,guide_board,mandatory_sign,other_restriction,speed_limit,warning_triangle,yield,background
+chevron,1,0,0,0,0,0,0,0
+guide_board,0,2,0,0,0,0,0,2
+mandatory_sign,0,0,0,0,0,0,0,0
+other_restriction,0,0,0,0,0,0,0,0
+speed_limit,0,0,2,1,4,0,0,1
+warning_triangle,0,0,0,0,0,0,0,1
+yield,0,0,0,0,0,0,0,1
+background,5,5,1,0,1,1,4,0

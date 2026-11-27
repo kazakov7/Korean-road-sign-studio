@@ -1,0 +1,13 @@
+# Pilot dataset ZIP ochilgan papka. Notebook har bir run uchun o‘z data.yaml faylini yozadi.
+path: /content/korean_traffic_signs
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: chevron
+  1: guide_board
+  2: mandatory_sign
+  3: other_restriction
+  4: speed_limit
+  5: warning_triangle
+  6: yield
