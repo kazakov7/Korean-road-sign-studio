@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Download, Eye, EyeOff, Film, Image as ImageIcon, LoaderCircle, ScanLine, Upload, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import content from './content.json'
 import { detectFrame } from './detector.js'
 import { readImage, videoEvent } from './media.js'
-import { DetectionList, MediaFrame, number, percent, sampleImage, sampleVideo, signStyles } from './ui.jsx'
+import { DetectionList, MediaFrame, mediaName, number, percent, sampleImage, sampleVideo, signStyles } from './ui.jsx'
 
 const fileLimit = 64 * 1024 * 1024
 const maxDuration = 30
@@ -11,6 +12,7 @@ const frameInterval = 0.25
 const sampleReport = { detections: sampleImage.detections, saved: true }
 
 export default function Studio({ active, fileInput, sampleRequest }) {
+  const { t, i18n } = useTranslation()
   const [media, setMedia] = useState(sampleImage)
   const [report, setReport] = useState(sampleReport)
   const [progress, setProgress] = useState(null)
@@ -63,11 +65,11 @@ export default function Studio({ active, fileInput, sampleRequest }) {
     const image = file.type.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif|avif|bmp)$/i.test(file.name)
     const video = file.type.startsWith('video/') || /\.(mp4|m4v|webm|mov)$/i.test(file.name)
     if (!image && !video) {
-      setError('JPG, PNG, WebP yoki MP4 fayl tanlang.')
+      setError('errors.fileType')
       return
     }
     if (file.size > fileLimit) {
-      setError('64 MB gacha fayl tanlang.')
+      setError('errors.fileSize')
       return
     }
     const src = URL.createObjectURL(file)
@@ -81,13 +83,13 @@ export default function Studio({ active, fileInput, sampleRequest }) {
     operation.current = controller
     const { signal } = controller
     setSelected(null)
-    setProgress({ label: 'Fayl ochilmoqda', amount: 0 })
+    setProgress({ label: 'studio.progress.opening', amount: 0 })
     setError('')
     const onProgress = ({ type, progress: amount }) => {
       if (signal.aborted) return
       setProgress(type === 'loading'
-        ? { label: 'Model yuklanmoqda', amount }
-        : { label: 'Model tayyorlanmoqda', amount: null })
+        ? { label: 'studio.progress.downloading', amount }
+        : { label: 'studio.progress.initializing', amount: null })
     }
 
     const display = (next) => {
@@ -104,7 +106,7 @@ export default function Studio({ active, fileInput, sampleRequest }) {
         const next = { ...target, width: image.naturalWidth, height: image.naturalHeight }
         display(next)
         if (!target.isSample) setReport(null)
-        setProgress({ label: 'Rasm tahlil qilinmoqda', amount: null })
+        setProgress({ label: 'studio.progress.image', amount: null })
         const result = await detectFrame(image, next.width, next.height, { signal, onProgress })
         signal.throwIfAborted()
         setReport({ detections: result.detections, elapsed: result.elapsed })
@@ -115,7 +117,7 @@ export default function Studio({ active, fileInput, sampleRequest }) {
         video.playsInline = true
         await videoEvent(video, 'loadeddata', signal, () => { video.src = target.src })
         if (!Number.isFinite(video.duration) || video.duration <= 0 || video.duration > maxDuration) {
-          throw new Error('30 soniyagacha bo‘lgan video tanlang.')
+          throw new Error('errors.videoDuration')
         }
         const next = { ...target, width: video.videoWidth, height: video.videoHeight, duration: video.duration }
         display(next)
@@ -129,7 +131,7 @@ export default function Studio({ active, fileInput, sampleRequest }) {
             await videoEvent(video, 'seeked', signal, () => { video.currentTime = at })
           }
           signal.throwIfAborted()
-          setProgress({ label: 'Video kadrlari tahlil qilinmoqda', amount: index / total, frame: index + 1, total })
+          setProgress({ label: 'studio.progress.video', amount: index / total, frame: index + 1, total })
           const result = await detectFrame(video, next.width, next.height, { signal, onProgress })
           frames.push({ time: at, detections: result.detections })
         }
@@ -137,7 +139,7 @@ export default function Studio({ active, fileInput, sampleRequest }) {
         setReport({ frames })
       }
     } catch (cause) {
-      if (!signal.aborted) setError(cause.message || 'Tahlilni yakunlab bo‘lmadi.')
+      if (!signal.aborted) setError(i18n.exists(cause?.message ?? '') ? cause.message : 'errors.analysis')
     } finally {
       if (video) {
         video.pause()
@@ -170,13 +172,13 @@ export default function Studio({ active, fileInput, sampleRequest }) {
       const ctx = canvas.getContext('2d')
       ctx.drawImage(image, 0, 0)
       const font = Math.max(13, Math.round(canvas.width / 66))
-      ctx.font = 'bold ' + font + 'px system-ui'
+      ctx.font = 'bold ' + font + 'px "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif'
       ctx.textBaseline = 'top'
       ctx.lineWidth = Math.max(2, canvas.width / 550)
       for (const { box: [left, top, right, bottom], label, confidence, classId } of detections) {
         const x = left * canvas.width
         const y = top * canvas.height
-        const tag = label + ' ' + percent(confidence, 0)
+        const tag = t('classes.' + label) + ' ' + percent(confidence, 0)
         const textWidth = ctx.measureText(tag).width + 12
         const labelX = Math.max(0, Math.min(x, canvas.width - textWidth))
         const labelY = Math.max(0, y - font - 8)
@@ -188,7 +190,7 @@ export default function Studio({ active, fileInput, sampleRequest }) {
         ctx.fillText(tag, labelX + 6, labelY + 3)
       }
       canvas.toBlob((blob) => {
-        if (!blob) return setError('Natijani saqlashda xatolik yuz berdi.')
+        if (!blob) return setError('errors.saveImage')
         const url = URL.createObjectURL(blob)
         const link = document.createElement('a')
         link.href = url
@@ -199,7 +201,7 @@ export default function Studio({ active, fileInput, sampleRequest }) {
         window.setTimeout(() => URL.revokeObjectURL(url), 1500)
       }, 'image/png')
     } catch (cause) {
-      setError(cause.message)
+      setError(i18n.exists(cause?.message ?? '') ? cause.message : 'errors.saveImage')
     }
   }
 
@@ -213,22 +215,22 @@ export default function Studio({ active, fileInput, sampleRequest }) {
       <input ref={fileInput} type="file" accept="image/*,video/*" hidden onChange={onFileChange} />
       <div className="section-heading section-heading--first">
         <div>
-          <h1>Belgilarni aniqlash</h1>
-          <p>Namuna tanlang yoki tahlil uchun fayl yuklang.</p>
+          <h1>{t('studio.title')}</h1>
+          <p>{t('studio.description')}</p>
         </div>
-        <button className="button button--primary" onClick={() => fileInput.current?.click()}><Upload size={18} /> Fayl yuklash</button>
+        <button className="button button--primary" onClick={() => fileInput.current?.click()}><Upload size={18} /> {t('common.upload')}</button>
       </div>
       <div className="studio-grid">
         <article className="panel studio-player"
           onDragOver={(event) => { event.preventDefault(); event.dataTransfer.dropEffect = 'copy' }}
           onDrop={(event) => { event.preventDefault(); selectFile(event.dataTransfer.files?.[0]) }}>
           <header className="studio-toolbar">
-            <div className="segmented sample-switch" aria-label="Namuna turi">
-              <button aria-pressed={media.kind === 'image'} onClick={() => chooseSample('image')}><ImageIcon size={15} /> Rasm namuna</button>
-              <button aria-pressed={media.kind === 'video'} onClick={() => chooseSample('video')}><Film size={15} /> Video namuna</button>
+            <div className="segmented sample-switch" aria-label={t('studio.sampleType')}>
+              <button aria-pressed={media.kind === 'image'} onClick={() => chooseSample('image')}><ImageIcon size={15} /> {t('common.sampleImage')}</button>
+              <button aria-pressed={media.kind === 'video'} onClick={() => chooseSample('video')}><Film size={15} /> {t('common.sampleVideo')}</button>
             </div>
-            <button className="icon-button" aria-pressed={showBoxes} title="Ramkalarni ko‘rsatish"
-              aria-label="Ramkalarni ko‘rsatish" onClick={() => setShowBoxes(!showBoxes)}>
+            <button className="icon-button" aria-pressed={showBoxes} title={t('studio.showBoxes')}
+              aria-label={t('studio.showBoxes')} onClick={() => setShowBoxes(!showBoxes)}>
               {showBoxes ? <Eye size={18} /> : <EyeOff size={18} />}
             </button>
           </header>
@@ -241,53 +243,53 @@ export default function Studio({ active, fileInput, sampleRequest }) {
             selected={selected}
             videoRef={previewVideo}
             onTime={setTime}
-            onMediaError={() => setError('Media ochilmadi. Boshqa fayl tanlang.')}
+            onMediaError={() => setError('errors.media')}
           />
 
           <div className="studio-meta">
-            <div><strong>{media.name}</strong><small>
+            <div><strong>{mediaName(media, t)}</strong><small>
               {media.width} × {media.height}{media.source ? ' · ' + media.source : ''}
-              {media.kind === 'video' && ' · 0,25 s tahlil oralig‘i'}
+              {media.kind === 'video' && ' · ' + t('studio.interval', { value: number(frameInterval, 2) })}
             </small></div>
             <div className="studio-meta-actions">
               {media.kind === 'image' && report && (
-                <button className="icon-button" title="Rasm natijasini saqlash" aria-label="Rasm natijasini saqlash"
+                <button className="icon-button" title={t('studio.saveImage')} aria-label={t('studio.saveImage')}
                   disabled={!!progress} onClick={saveImage}><Download size={18} /></button>
               )}
               <button className="button button--secondary button--small" disabled={!!progress}
-                onClick={() => runAnalysis(media)}><ScanLine size={17} /> Tahlil qilish</button>
+                onClick={() => runAnalysis(media)}><ScanLine size={17} /> {t('studio.analyze')}</button>
             </div>
           </div>
 
           {progress && (
             <div className="progress-panel" role="status">
-              <div><LoaderCircle size={17} className="spinner" /><span>{progress.label}</span>
+              <div><LoaderCircle size={17} className="spinner" /><span>{t(progress.label)}</span>
                 {progress.total && <strong>{progress.frame}/{progress.total}</strong>}
                 {!progress.total && progress.amount !== null && <strong>{percent(progress.amount, 0)}</strong>}
-                <button className="icon-button" aria-label="Tahlilni to‘xtatish" onClick={cancel}><X size={17} /></button>
+                <button className="icon-button" aria-label={t('studio.cancel')} onClick={cancel}><X size={17} /></button>
               </div>
               <progress value={progress.amount ?? undefined} max={1}></progress>
             </div>
           )}
-          {error && <p className="error-message" role="alert">{error}</p>}
+          {error && <p className="error-message" role="alert">{t(error, { maxSize: fileLimit / (1024 * 1024), maxDuration })}</p>}
         </article>
 
         <article className="panel studio-results">
           <header className="panel-heading">
-            <div className="panel-label"><ScanLine size={19} /><h3>Topilgan belgilar</h3></div>
+            <div className="panel-label"><ScanLine size={19} /><h3>{t('common.detected')}</h3></div>
             <span className="count">{detections.length}</span>
           </header>
           <div className="confidence-control">
-            <label htmlFor="confidence">Confidence</label>
+            <label htmlFor="confidence">{t('common.confidence')}</label>
             <output htmlFor="confidence">{percent(threshold, 0)}</output>
             <input id="confidence" type="range" min="0.05" max="0.95" step="0.01" value={threshold}
               onChange={(event) => { setThreshold(Number(event.currentTarget.value)); setSelected(null) }} />
           </div>
           <DetectionList detections={detections} selected={selected}
             onSelect={(index) => setSelected(selected === index ? null : index)}
-            emptyText={progress ? 'Natijalar tayyorlanmoqda.' : undefined} />
-          {report?.saved && <div className="result-note">Saqlangan namuna natijasi</div>}
-          {report?.elapsed != null && <div className="result-note">Inference · {number(report.elapsed, 0)} ms</div>}
+            emptyText={progress ? t('studio.waiting') : undefined} />
+          {report?.saved && <div className="result-note">{t('studio.savedResult')}</div>}
+          {report?.elapsed != null && <div className="result-note">{t('studio.inferenceTime', { value: number(report.elapsed, 0) })}</div>}
           <div className="studio-settings"><span>YOLOv8s</span><i></i><span>{content.model.input} px</span><i></i><span>IoU {number(content.model.iou, 2)}</span></div>
         </article>
       </div>

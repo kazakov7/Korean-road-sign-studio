@@ -1,0 +1,142 @@
+{
+  "app": {
+    "title": "Korean Road Sign Studio",
+    "brand": "Korean Road",
+    "brandSubtitle": "Sign Studio",
+    "description": "Detect Korean road signs in images and video, and explore YOLOv8s model results.",
+    "homeLink": "Korean Road Sign Studio home",
+    "skip": "Skip to main content",
+    "navigation": "Dashboard sections",
+    "language": "Language",
+    "datasetCredit": "Frames · Traffic Sign Recognition Testsets",
+    "source": "Source"
+  },
+  "nav": {
+    "home": "Overview",
+    "studio": "Detection",
+    "metrics": "Results"
+  },
+  "page": {
+    "home": "Dashboard",
+    "studio": "Detection studio",
+    "metrics": "Evaluation"
+  },
+  "common": {
+    "upload": "Upload file",
+    "sampleImage": "Sample image",
+    "sampleVideo": "Sample video",
+    "detected": "Detected signs",
+    "confidence": "Confidence",
+    "test": "Test",
+    "validation": "Validation",
+    "precision": "Precision",
+    "recall": "Recall",
+    "map50": "mAP50",
+    "map5095": "mAP50–95"
+  },
+  "home": {
+    "heroTitle": "Korean road",
+    "heroEmphasis": "signs.",
+    "heroDescription": "Detect road signs in images and video.",
+    "heroScene": "3D scene of a Korean road and its signs",
+    "classes": "{{count}} classes",
+    "trySample": "Try the sample",
+    "performance": "Model performance",
+    "pilotMetrics": "Pilot test metrics",
+    "testFrames": "Test · {{count}} frames",
+    "openStudio": "Open studio",
+    "improvement": "+{{value}} pp",
+    "recallNote": "Recall {{value}}",
+    "cpuSpeed": "CPU throughput",
+    "batch": "{{size}} px · batch {{batch}}",
+    "minConfidence": "Confidence ≥ {{value}}"
+  },
+  "samples": {
+    "image": "Daytime road",
+    "video": "Road in Korea"
+  },
+  "studio": {
+    "title": "Detect road signs",
+    "description": "Choose a sample or upload a file to analyze.",
+    "sampleType": "Sample type",
+    "showBoxes": "Show bounding boxes",
+    "interval": "Analysis interval {{value}} s",
+    "saveImage": "Save annotated image",
+    "analyze": "Analyze",
+    "cancel": "Cancel analysis",
+    "empty": "No signs in this frame meet the confidence threshold.",
+    "waiting": "Preparing results.",
+    "savedResult": "Saved sample result",
+    "inferenceTime": "Inference · {{value}} ms",
+    "progress": {
+      "opening": "Opening file",
+      "downloading": "Downloading model",
+      "initializing": "Initializing model",
+      "image": "Analyzing image",
+      "video": "Analyzing video frames"
+    }
+  },
+  "metrics": {
+    "title": "Model results",
+    "testFrames": "YOLOv8s · {{count}} test frames",
+    "validationFrames": "YOLOv8s · {{count}} validation frames",
+    "evaluationSplit": "Evaluation split",
+    "fineTuning": "Fine-tuning results",
+    "baseline": "COCO transfer",
+    "staged": "Staged",
+    "direct": "Direct",
+    "imageSize": "Input size",
+    "sameCheckpoint": "mAP50–95 · same checkpoint",
+    "matrix": "Confusion matrix",
+    "matrixDescription": "Columns represent actual classes and rows represent predictions.",
+    "prediction": "Predicted",
+    "perClass": "Test results by class",
+    "className": "Class",
+    "testBoxes": "Test boxes",
+    "dataset": "Pilot dataset",
+    "datasetSize": "{{images}} images · {{boxes}} boxes · {{classes}} classes",
+    "datasetSplits": "{{train}} train / {{validation}} validation / {{test}} test",
+    "originalDataset": "Source dataset"
+  },
+  "classes": {
+    "chevron": "Chevron",
+    "guide_board": "Direction sign",
+    "mandatory_sign": "Mandatory sign",
+    "other_restriction": "Restriction sign",
+    "speed_limit": "Speed limit",
+    "warning_triangle": "Warning triangle",
+    "yield": "Yield"
+  },
+  "matrixClasses": {
+    "chevron": "Chevron",
+    "guide_board": "Direction",
+    "mandatory_sign": "Mandatory",
+    "other_restriction": "Restriction",
+    "speed_limit": "Speed",
+    "warning_triangle": "Warning",
+    "yield": "Yield",
+    "background": "Background"
+  },
+  "errors": {
+    "fileType": "Choose a JPG, PNG, WebP, or MP4 file.",
+    "fileSize": "Choose a file up to {{maxSize}} MB.",
+    "videoDuration": "Choose a video up to {{maxDuration}} seconds long.",
+    "imageDecode": "The image could not be opened. Try a JPG, PNG, or WebP image.",
+    "videoDecode": "The video could not be read. Try an MP4 file.",
+    "media": "The media could not be opened. Choose another file.",
+    "analysis": "Analysis could not be completed. Try again.",
+    "saveImage": "The annotated image could not be saved.",
+    "worker": "This browser could not start the model. Try an updated browser.",
+    "modelConfig": "The model configuration could not be loaded.",
+    "modelDownload": "The model file could not be downloaded. Try again.",
+    "modelSize": "The model file has an unexpected size.",
+    "modelIncomplete": "The model download is incomplete. Try again.",
+    "modelChecksum": "The model file failed its integrity check.",
+    "modelOutput": "The model returned an unexpected output shape."
+  },
+  "build": {
+    "checksum": "The ONNX file does not match the checksum in public/data/model.json.",
+    "parts": "The model part list does not match the manifest.",
+    "ready": "ONNX parts are ready for the dashboard."
+  }
+}

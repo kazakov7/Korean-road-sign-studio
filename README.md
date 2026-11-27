@@ -1,10 +1,12 @@
 # Korean Road Sign Studio
 
+English · [한국어](README.ko.md)
+
 A YOLOv8s project for detecting and classifying South Korean road signs, with a React and Three.js dashboard. The detector can find multiple signs in one frame and returns a bounding box, class label, and confidence score for each detection.
 
 ## React dashboard
 
-The dashboard detects road signs in images and short videos. It loads the ONNX model from the repository root and uses the pilot evaluation results in `results/` for its charts. Install Node.js 22.12 or later before running it locally.
+The dashboard detects road signs in images and short videos. It loads the ONNX model from the repository root and uses the pilot evaluation results in `results/` for its charts. Choose English or 한국어 in the language menu. The browser remembers your selection. Install Node.js 22.12 or later before running it locally.
 
 ```bash
 cd dashboard
@@ -26,6 +28,8 @@ Run `npm run build` to produce the static site. [Dashboard guide](dashboard/READ
 | [dashboard/](dashboard/) | React and Three.js interface with WebAssembly inference |
 
 ## Run in Google Colab
+
+The notebook includes English and Korean instructions. Set `NOTEBOOK_LANGUAGE` in the first code cell to choose the language of its output messages.
 
 - **Try the trained model.** Place `korean_traffic_detector.pt` in `MyDrive/korean_traffic_detector/`. Open the notebook in Colab and run the cells in section 1. When prompted by **Mount Drive**, grant access to the Google account containing the project. The **Load Trained Model** cell in section 12 loads the checkpoint from Drive. Enable and run **Upload & Predict Images** or **Upload & Predict Video**.
 - **Retrain the model.** Place the dataset ZIP at `MyDrive/korean_traffic_detector/archives/korean_traffic_signs.zip`. The notebook extracts it automatically. Select **Runtime → Change runtime type → GPU** and run the sections in order. Each run writes its outputs to a separate folder under `MyDrive/korean_traffic_detector/runs/<run_id>/`.

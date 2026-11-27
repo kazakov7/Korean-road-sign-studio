@@ -1,6 +1,8 @@
 # Korean Road Sign Studio dashboard
 
-A React and Three.js interface for testing Korean road sign detection on images and video. The dashboard supports image and MP4 uploads, real samples, confidence filtering, and per-class evaluation.
+English · [한국어](README.ko.md)
+
+A React and Three.js interface for testing Korean road sign detection on images and video. The dashboard supports image and MP4 uploads, real samples, confidence filtering, and per-class evaluation. Choose English or 한국어 in the language menu. The browser remembers your selection.
 
 ## Run locally
 
@@ -19,7 +21,7 @@ The browser uses an ONNX export of the PyTorch checkpoint saved in Drive. Both `
 
 The model uses a 640×640 input. The preprocessing step converts frames to RGB, applies letterbox resizing, and scales pixel values to the 0–1 range. Inference applies class-aware non-maximum suppression with an IoU threshold of 0.70. The default confidence threshold is 25%. Video analysis samples four frames per second and displays the nearest sample's boxes during playback. Uploads are limited to 64 MB and videos can be up to 30 seconds long.
 
-The sample image and all 16 analyzed frames in the sample video use the same ONNX model. **Tahlil qilish** (Analyze) runs the model again in the browser. The results panel reads CSV files from the original pilot run.
+The sample image and all 16 analyzed frames in the sample video use the same ONNX model. **Analyze** runs the model again in the browser. The results panel reads CSV files from the original pilot run.
 
 ## Media sources
 

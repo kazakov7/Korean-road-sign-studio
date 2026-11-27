@@ -12,7 +12,7 @@ export function decode(output, frame, config) {
   const { data, dims } = output
   const count = dims[2]
   if (dims.length !== 3 || dims[1] !== config.labels.length + 4) {
-    throw new Error('Model chiqish shakli mos kelmadi.')
+    throw new Error('errors.modelOutput')
   }
   const candidates = []
   for (let index = 0; index < count; index++) {

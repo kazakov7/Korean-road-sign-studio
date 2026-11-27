@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChartNoAxesCombined, LayoutGrid, ScanLine, Upload } from 'lucide-react'
+import { ChartNoAxesCombined, ChevronDown, Languages, LayoutGrid, ScanLine, Upload } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import Home from './Home.jsx'
 import Metrics from './Metrics.jsx'
 import Studio from './Studio.jsx'
@@ -7,17 +8,17 @@ import { asset } from './media.js'
 import content from './content.json'
 
 const navigation = [
-  { page: 'home', label: 'Umumiy', url: '#/', Icon: LayoutGrid },
-  { page: 'studio', label: 'Aniqlash', url: '#/studio', Icon: ScanLine },
-  { page: 'metrics', label: 'Natijalar', url: '#/metrics', Icon: ChartNoAxesCombined },
+  { page: 'home', url: '#/', Icon: LayoutGrid },
+  { page: 'studio', url: '#/studio', Icon: ScanLine },
+  { page: 'metrics', url: '#/metrics', Icon: ChartNoAxesCombined },
 ]
-const pageNames = { home: 'Dashboard', studio: 'Sinov studiyasi', metrics: 'Baholash' }
 
 function currentPage() {
   return navigation.find(({ url }) => url === window.location.hash)?.page ?? 'home'
 }
 
 export default function App() {
+  const { t, i18n } = useTranslation()
   const [page, setPage] = useState(currentPage)
   const [sampleRequest, setSampleRequest] = useState(null)
   const input = useRef(null)
@@ -49,17 +50,17 @@ export default function App() {
       <a className="skip-link" href="#main-content" onClick={(event) => {
         event.preventDefault()
         document.getElementById('main-content').focus()
-      }}>Asosiy bo‘limga o‘tish</a>
+      }}>{t('app.skip')}</a>
       <aside className="sidebar">
-        <a className="brand" href="#/" aria-label="Korean Traffic Sign Detector bosh sahifasi">
+        <a className="brand" href="#/" aria-label={t('app.homeLink')}>
           <img width="37" height="37" src={asset('icon.png')} alt="" />
-          <span><strong>Korean Traffic</strong><small>Sign Detector</small></span>
+          <span><strong>{t('app.brand')}</strong><small>{t('app.brandSubtitle')}</small></span>
         </a>
-        <nav aria-label="Dashboard bo‘limlari">
-          {navigation.map(({ page: id, label, url, Icon }) => (
+        <nav aria-label={t('app.navigation')}>
+          {navigation.map(({ page: id, url, Icon }) => (
             <a key={id} href={url} className={'nav-item' + (page === id ? ' nav-item--active' : '')}
               aria-current={page === id ? 'page' : undefined}>
-              <Icon size={19} strokeWidth={1.85} /> <span>{label}</span>
+              <Icon size={19} strokeWidth={1.85} /> <span>{t('nav.' + id)}</span>
             </a>
           ))}
         </nav>
@@ -70,11 +71,21 @@ export default function App() {
       </aside>
       <div className="app-workspace">
         <header className="topbar">
-          <a className="brand mobile-brand" href="#/"><img src={asset('icon.png')} alt="" /><span><strong>Korean Traffic</strong><small>Sign Detector</small></span></a>
-          <div className="topbar-name">{pageNames[page]}</div>
+          <a className="brand mobile-brand" href="#/" aria-label={t('app.homeLink')}><img src={asset('icon.png')} alt="" /><span><strong>{t('app.brand')}</strong><small>{t('app.brandSubtitle')}</small></span></a>
+          <div className="topbar-name">{t('page.' + page)}</div>
           <div className="topbar-actions">
             <span className="model-pill"><span></span> YOLOv8s</span>
-            <button className="button button--secondary button--small upload-top" onClick={upload}><Upload size={16} /> <span>Fayl yuklash</span></button>
+            <label className="language-select">
+              <Languages size={16} aria-hidden="true" />
+              <select aria-label={t('app.language')} value={i18n.resolvedLanguage}
+                onChange={(event) => i18n.changeLanguage(event.target.value)}>
+                <option value="en" lang="en">English</option>
+                <option value="ko" lang="ko">한국어</option>
+              </select>
+              <ChevronDown size={14} aria-hidden="true" className="language-chevron" />
+            </label>
+            <button className="button button--secondary button--small upload-top" onClick={upload}
+              aria-label={t('common.upload')}><Upload size={16} /> <span>{t('common.upload')}</span></button>
           </div>
         </header>
         <main id="main-content" className="main-content" tabIndex={-1}>
@@ -84,8 +95,8 @@ export default function App() {
           </div>
           {page === 'metrics' && <Metrics />}
           <footer className="data-footer">
-            <span>Kadrlar · Traffic Sign Recognition Testsets</span>
-            <span><a href={content.dataset.source} target="_blank" rel="noreferrer">Manba</a><span> · </span><a href={content.dataset.license} target="_blank" rel="noreferrer">CC BY 4.0</a></span>
+            <span>{t('app.datasetCredit')}</span>
+            <span><a href={content.dataset.source} target="_blank" rel="noreferrer">{t('app.source')}</a><span> · </span><a href={content.dataset.license} target="_blank" rel="noreferrer">CC BY 4.0</a></span>
           </footer>
         </main>
       </div>

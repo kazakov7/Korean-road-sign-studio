@@ -16,7 +16,7 @@ function detectorWorker() {
   })
   worker.addEventListener('error', () => {
     for (const request of requests.values()) {
-      request.reject(new Error('Brauzer modelni ishga tushira olmadi. Yangilangan brauzerda qayta urinib ko‘ring.'))
+      request.reject(new Error('errors.worker'))
     }
     worker.terminate()
     worker = undefined

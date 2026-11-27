@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import * as THREE from 'three'
 
 function signTexture(width, height, paint) {
@@ -207,6 +208,7 @@ function makeRoad() {
 }
 
 export default function RoadScene() {
+  const { t } = useTranslation()
   const host = useRef(null)
 
   useEffect(() => {
@@ -299,5 +301,5 @@ export default function RoadScene() {
     }
   }, [])
 
-  return <div ref={host} className="road-scene" role="img" aria-label="Koreya yo‘li va belgilarining 3D sahnasi" />
+  return <div ref={host} className="road-scene" role="img" aria-label={t('home.heroScene')} />
 }

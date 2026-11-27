@@ -1,0 +1,142 @@
+{
+  "app": {
+    "title": "한국 도로 표지판 스튜디오",
+    "brand": "한국 도로",
+    "brandSubtitle": "표지판 스튜디오",
+    "description": "이미지와 동영상에서 한국 도로 표지판을 탐지하고 YOLOv8s 모델의 평가 결과를 확인하세요.",
+    "homeLink": "한국 도로 표지판 스튜디오 홈",
+    "skip": "본문으로 건너뛰기",
+    "navigation": "대시보드 메뉴",
+    "language": "언어",
+    "datasetCredit": "프레임 출처 · Traffic Sign Recognition Testsets",
+    "source": "출처"
+  },
+  "nav": {
+    "home": "개요",
+    "studio": "탐지",
+    "metrics": "평가 결과"
+  },
+  "page": {
+    "home": "대시보드",
+    "studio": "탐지 스튜디오",
+    "metrics": "모델 평가"
+  },
+  "common": {
+    "upload": "파일 업로드",
+    "sampleImage": "샘플 이미지",
+    "sampleVideo": "샘플 동영상",
+    "detected": "탐지된 표지판",
+    "confidence": "신뢰도",
+    "test": "테스트",
+    "validation": "검증",
+    "precision": "정밀도",
+    "recall": "재현율",
+    "map50": "mAP50",
+    "map5095": "mAP50–95"
+  },
+  "home": {
+    "heroTitle": "한국 도로",
+    "heroEmphasis": "표지판.",
+    "heroDescription": "이미지와 동영상에서 도로 표지판을 탐지하세요.",
+    "heroScene": "한국 도로와 표지판을 재현한 3D 장면",
+    "classes": "{{count}}개 클래스",
+    "trySample": "샘플로 테스트",
+    "performance": "모델 성능",
+    "pilotMetrics": "파일럿 테스트 지표",
+    "testFrames": "테스트 · {{count}}프레임",
+    "openStudio": "스튜디오 열기",
+    "improvement": "+{{value}}%p",
+    "recallNote": "재현율 {{value}}",
+    "cpuSpeed": "CPU 처리 속도",
+    "batch": "{{size}} px · 배치 {{batch}}",
+    "minConfidence": "신뢰도 ≥ {{value}}"
+  },
+  "samples": {
+    "image": "주간 도로",
+    "video": "한국 도로 영상"
+  },
+  "studio": {
+    "title": "도로 표지판 탐지",
+    "description": "샘플을 선택하거나 분석할 파일을 업로드하세요.",
+    "sampleType": "샘플 유형",
+    "showBoxes": "탐지 상자 표시",
+    "interval": "분석 간격 {{value}}초",
+    "saveImage": "탐지 결과 이미지 저장",
+    "analyze": "분석하기",
+    "cancel": "분석 취소",
+    "empty": "이 프레임에서 신뢰도 기준을 충족하는 표지판이 없습니다.",
+    "waiting": "결과를 준비하는 중입니다.",
+    "savedResult": "저장된 샘플 결과",
+    "inferenceTime": "추론 · {{value}} ms",
+    "progress": {
+      "opening": "파일 열기",
+      "downloading": "모델 다운로드 중",
+      "initializing": "모델 초기화 중",
+      "image": "이미지 분석 중",
+      "video": "동영상 프레임 분석 중"
+    }
+  },
+  "metrics": {
+    "title": "모델 평가 결과",
+    "testFrames": "YOLOv8s · 테스트 {{count}}프레임",
+    "validationFrames": "YOLOv8s · 검증 {{count}}프레임",
+    "evaluationSplit": "평가 데이터 분할",
+    "fineTuning": "미세 조정 결과",
+    "baseline": "COCO 전이",
+    "staged": "단계적 미세 조정",
+    "direct": "직접 미세 조정",
+    "imageSize": "입력 크기",
+    "sameCheckpoint": "mAP50–95 · 동일 체크포인트",
+    "matrix": "혼동 행렬",
+    "matrixDescription": "열은 실제 클래스를, 행은 예측 클래스를 나타냅니다.",
+    "prediction": "예측",
+    "perClass": "클래스별 테스트 결과",
+    "className": "클래스",
+    "testBoxes": "테스트 상자",
+    "dataset": "파일럿 데이터셋",
+    "datasetSize": "이미지 {{images}}장 · 상자 {{boxes}}개 · 클래스 {{classes}}개",
+    "datasetSplits": "학습 {{train}}장 / 검증 {{validation}}장 / 테스트 {{test}}장",
+    "originalDataset": "원본 데이터셋"
+  },
+  "classes": {
+    "chevron": "갈매기 표지",
+    "guide_board": "방향 안내 표지",
+    "mandatory_sign": "지시 표지",
+    "other_restriction": "규제 표지",
+    "speed_limit": "속도 제한",
+    "warning_triangle": "삼각형 주의 표지",
+    "yield": "양보"
+  },
+  "matrixClasses": {
+    "chevron": "갈매기",
+    "guide_board": "안내",
+    "mandatory_sign": "지시",
+    "other_restriction": "규제",
+    "speed_limit": "속도",
+    "warning_triangle": "주의",
+    "yield": "양보",
+    "background": "배경"
+  },
+  "errors": {
+    "fileType": "JPG, PNG, WebP 또는 MP4 파일을 선택하세요.",
+    "fileSize": "{{maxSize}} MB 이하의 파일을 선택하세요.",
+    "videoDuration": "{{maxDuration}}초 이하의 동영상을 선택하세요.",
+    "imageDecode": "이미지를 열 수 없습니다. JPG, PNG 또는 WebP 이미지를 선택하세요.",
+    "videoDecode": "동영상을 읽을 수 없습니다. MP4 파일로 다시 시도하세요.",
+    "media": "미디어를 열 수 없습니다. 다른 파일을 선택하세요.",
+    "analysis": "분석을 완료할 수 없습니다. 다시 시도하세요.",
+    "saveImage": "탐지 결과 이미지를 저장할 수 없습니다.",
+    "worker": "이 브라우저에서 모델을 시작할 수 없습니다. 최신 브라우저로 다시 시도하세요.",
+    "modelConfig": "모델 설정을 불러올 수 없습니다.",
+    "modelDownload": "모델 파일을 다운로드할 수 없습니다. 다시 시도하세요.",
+    "modelSize": "모델 파일 크기가 예상과 다릅니다.",
+    "modelIncomplete": "모델 다운로드가 완료되지 않았습니다. 다시 시도하세요.",
+    "modelChecksum": "모델 파일의 무결성을 확인할 수 없습니다.",
+    "modelOutput": "모델 출력의 형식이 예상과 다릅니다."
+  },
+  "build": {
+    "checksum": "ONNX 파일의 체크섬이 public/data/model.json과 일치하지 않습니다.",
+    "parts": "모델 조각 목록이 매니페스트와 일치하지 않습니다.",
+    "ready": "대시보드용 ONNX 조각을 준비했습니다."
+  }
+}

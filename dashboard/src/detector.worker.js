@@ -15,26 +15,26 @@ let queue = Promise.resolve()
 
 async function loadModel(id) {
   const response = await fetch(new URL('data/model.json', assets))
-  if (!response.ok) throw new Error('Model konfiguratsiyasi ochilmadi.')
+  if (!response.ok) throw new Error('errors.modelConfig')
   const config = await response.json()
   const bytes = new Uint8Array(config.size)
   let offset = 0
 
   for (const part of config.parts) {
     const chunk = await fetch(new URL('model/' + part, assets))
-    if (!chunk.ok) throw new Error('Model faylini yuklab bo‘lmadi. Qayta urinib ko‘ring.')
+    if (!chunk.ok) throw new Error('errors.modelDownload')
     const data = new Uint8Array(await chunk.arrayBuffer())
-    if (offset + data.length > bytes.length) throw new Error('Model fayli hajmi mos kelmadi.')
+    if (offset + data.length > bytes.length) throw new Error('errors.modelSize')
     bytes.set(data, offset)
     offset += data.length
     self.postMessage({ id, type: 'loading', progress: offset / config.size })
   }
-  if (offset !== bytes.length) throw new Error('Model fayli to‘liq yuklanmadi.')
+  if (offset !== bytes.length) throw new Error('errors.modelIncomplete')
 
   if (crypto.subtle) {
     const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
     const checksum = Array.from(hash, (value) => value.toString(16).padStart(2, '0')).join('')
-    if (checksum !== config.sha256) throw new Error('Model fayli nazorat summasi mos kelmadi.')
+    if (checksum !== config.sha256) throw new Error('errors.modelChecksum')
   }
   self.postMessage({ id, type: 'initializing' })
   const session = await ort.InferenceSession.create(bytes, {
