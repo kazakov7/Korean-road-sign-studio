@@ -1,26 +1,26 @@
-# Korean Traffic Sign Detector dashboard
+# Korean Road Sign Studio dashboard
 
-React va Three.js interfeysida Koreya yo‘l belgilarini rasm va videoda tekshirish. Rasm/MP4 yuklash, haqiqiy namunalar, confidence filtri va sinflar bo‘yicha baholash mavjud.
+A React and Three.js interface for testing Korean road sign detection on images and video. The dashboard supports image and MP4 uploads, real samples, confidence filtering, and per-class evaluation.
 
-## Lokal ishga tushirish
+## Run locally
 
-Node.js 22.12 yoki yangirog‘ini ishlating.
+Use Node.js 22.12 or later. From the `dashboard/` directory, run the following commands.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Production build uchun `npm run build` buyrug‘ini ishga tushiring. Statik hostingga `dist/` katalogi joylanadi.
+Run `npm run build` for a production build. Deploy the generated `dist/` directory to a static host.
 
-## Model va video
+## Model and video inference
 
-Brauzer Drive’dagi PyTorch checkpointdan eksport qilingan ONNX modelini ishlatadi. `npm run dev` va `npm run build` repo ildizidagi ONNX faylini tekshiradi va `public/model/` uchun oltita bo‘lak tayyorlaydi. Brauzer shu bo‘laklardan aynan 44 728 417 baytli ONNX faylini yig‘adi. `public/data/model.json` modelning SHA-256, sinf tartibi va inference sozlamalarini saqlaydi. Birinchi tahlilda model hamda WebAssembly runtime yuklanadi. Inferenceni Web Worker bajaradi. Yuklangan media brauzer ichida qayta ishlanadi.
+The browser uses an ONNX export of the PyTorch checkpoint saved in Drive. Both `npm run dev` and `npm run build` verify the ONNX file at the repository root and generate six parts in `public/model/`. The browser assembles those parts into the 44,728,417-byte model. `public/data/model.json` stores the SHA-256 hash, class order, and inference settings. The model and WebAssembly runtime load on the first analysis. A Web Worker runs inference and uploaded media is processed locally in the browser.
 
-Model inputi 640×640. Tasvir RGB va 0–1 oralig‘iga normallanadi. Letterbox’dan keyin model chiqishida class-aware NMS (IoU 0,70) ishlaydi. Dashboard boshlang‘ich confidence qiymati 25%. Video tahlili to‘rtta kadr/soniya bo‘yicha interpolatsiyasiz bbox ko‘rsatadi. Fayl limiti 64 MB, video davomiyligi 30 soniyagacha.
+The model uses a 640×640 input. The preprocessing step converts frames to RGB, applies letterbox resizing, and scales pixel values to the 0–1 range. Inference applies class-aware non-maximum suppression with an IoU threshold of 0.70. The default confidence threshold is 25%. Video analysis samples four frames per second and displays the nearest sample's boxes during playback. Uploads are limited to 64 MB and videos can be up to 30 seconds long.
 
-Namuna rasmining natijasi va videoning 16 tahlil kadri bir xil ONNX modelida hisoblangan. **Tahlil qilish** brauzerda modelni qayta ishga tushiradi. Natijalar bo‘limi asl pilot tajribaning CSV fayllarini ishlatadi.
+The sample image and all 16 analyzed frames in the sample video use the same ONNX model. **Tahlil qilish** (Analyze) runs the model again in the browser. The results panel reads CSV files from the original pilot run.
 
-## Media manbasi
+## Media sources
 
-KR-D 1560-rasm, KR-D 1548–1643 videoklippi va KR-N 360 fon kadri Kwangyong Lim, Yongwon Hong, Yeongwoo Choi va Hyeran Byun e’lon qilgan [Traffic Sign Recognition Testsets](https://doi.org/10.6084/m9.figshare.4597795.v1) kolleksiyasidan. Asl kadrlar [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) litsenziyasida. Video MP4 sifatida kodlangan. Three.js sahnasi dashboard uchun yaratilgan vizual kompozitsiya.
+The KR-D 1560 image, the KR-D 1548–1643 video clip, and the KR-N 360 background frame come from *Traffic Sign Recognition Testsets* by Kwangyong Lim, Yongwon Hong, Yeongwoo Choi, and Hyeran Byun. The original frames are licensed under CC BY 4.0. The clip is encoded as MP4. The dashboard's Three.js scene is an original visualization. [Source dataset](https://doi.org/10.6084/m9.figshare.4597795.v1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
